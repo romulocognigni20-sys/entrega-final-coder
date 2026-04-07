@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Bandeja de mensajes</h2>
+
+{% for mensaje in mensajes %}
+    <p>
+        <strong>{{ mensaje.remitente }}</strong>: {{ mensaje.contenido }}
+    </p>
+{% empty %}
+    <p>No hay mensajes</p>
+{% endfor %}
+
+<a href="/mensajes/enviar/">Enviar mensaje</a>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% if user.is_authenticated %}
+    <a href="/pages/crear/">Crear nueva página</a>
+{% endif %}
+
+<h2>Blog</h2>
+
+{% if pages %}
+    {% for page in pages %}
+        <h3>{{ page.titulo }}</h3>
+        <p>{{ page.contenido }}</p>
+        <a href="{% url 'page_detail' page.id %}">Leer más</a>
+
+        {% if user.is_authenticated %}
+            <a href="/pages/editar/{{ page.id }}/">Editar</a>
+            <a href="/pages/eliminar/{{ page.id }}/">Eliminar</a>
+        {% endif %}
+
+    {% endfor %}
+{% else %}
+    <p>No hay páginas todavía</p>
+{% endif %}
+
+{% endblock %}

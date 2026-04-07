@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>¿Seguro que querés eliminar esta página para siempre?</h1>
+
+<h2>{{ page.titulo }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+</form>
+
+<a href="/pages/">Cancelar</a>
+
+{% endblock %}

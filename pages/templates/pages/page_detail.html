@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ page.titulo }}</h1>
+
+<h3>{{ page.subtitulo }}</h3>
+
+<p>{{ page.contenido|safe }}</p>
+
+{% if page.imagen %}
+    <img src="{{ page.imagen.url }}" width="400">
+{% endif %}
+
+<p>{{ page.fecha }}</p>
+
+<a href="/pages/">Volver</a>
+{% endblock %}

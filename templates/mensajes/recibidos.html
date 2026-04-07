@@ -1,0 +1,11 @@
+<h1>Mensajes recibidos</h1>
+
+{% if mensajes %}
+    {% for mensaje in mensajes %}
+        <p><strong>{{ mensaje.remitente }}</strong>: {{ mensaje.contenido }}</p>
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>sin mensajes </p>
+{% endif %}
+

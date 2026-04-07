@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Blog</h1>
+
+<p>Cantidad de páginas: {{ pages|length }}</p>
+
+{% for page in pages %}
+    <h2>{{ page.titulo }}</h2>
+    <p>{{ page.contenido }}</p>
+{% endfor %}
